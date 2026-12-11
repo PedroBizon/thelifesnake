@@ -134,7 +134,7 @@ def quit_game():
     sys.exit()
 
 
-def center_prompt(title, subtitle, hint=None, show_options=False):
+def center_prompt(title, subtitle, hint=None, show_options=True):
     """Display a prompt and wait for a key or quit event."""
     center_title = BIG_FONT.render(title, True, MESSAGE_COLOR)
     center_title_rect = center_title.get_rect(
@@ -160,8 +160,15 @@ def center_prompt(title, subtitle, hint=None, show_options=False):
     # Pause here until the player presses a key. The same prompt is used
     # when a new game starts and when a game ends.
     # The window-close event must also work while we are waiting.
-    while True:
-        event = pygame.event.wait()
+    while (event := pygame.event.wait()):
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_F12:
+                save_screenshot()
+                continue
+            if show_options and event.key == pygame.K_o:
+                configuration_panel()
+                return
+            break
         if event.type == pygame.QUIT:
             quit_game()
         if event.type != pygame.KEYDOWN:
@@ -732,6 +739,8 @@ class Snake:
         self.curr_apple_sound = 0
         self.palette_index = selected_palette_index
         self.head_color, self.tail_color = head_color, tail_color
+        self.palette_index = 0
+        self.curr_apple_sound = -1
 
     def cycle_color(self):
         """Select the next palette, wrapping back to green."""
@@ -842,7 +851,7 @@ class Apple:
         else:
             self.rect = None
 
-    def update(self, elapsed_seconds):
+    def update(self, elapsed_seconds=10.0):
         """Count down the apple's remaining lifetime."""
         if self.rect is None:
             return False
@@ -1027,7 +1036,27 @@ def main():
             elif event.key in (pygame.K_RIGHT, pygame.K_d, pygame.K_KP6):
                 snake.ymov, snake.xmov = 0, 1
             elif event.key in (pygame.K_LEFT, pygame.K_a, pygame.K_KP4):
-                snake.ymov, snake.xmov = 0, -1
+                snake.ymov = 0
+                snake.xmov = -1
+
+    # Limit elapsed time to one normal frame so time spent waiting on a
+    # start or game-over prompt does not instantly expire a new apple.
+    current_frame_time = pygame.time.get_ticks()
+    elapsed_seconds = min(
+        (current_frame_time - previous_frame_time) / 1000,
+        1 / GAME_SPEED,
+    )
+    previous_frame_time = current_frame_time
+
+    # While paused, do not advance the snake, apple timer, or arena.
+    # The existing objects are still displayed below.
+    if game_on:
+        snake.update()
+        if apple.update(elapsed_seconds):
+            apple = Apple(snake)
+        arena.fill(ARENA_COLOR)
+        draw_grid()
+        apple.draw()
 
         current_frame_time = pygame.time.get_ticks()
         elapsed_seconds = max(

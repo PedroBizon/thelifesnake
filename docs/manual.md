@@ -90,9 +90,10 @@ Controls
 - **P:** Pause or resume the game.
 - **Q or Escape:** Quit the game.
 
-At the start and Game Over screens, press any key other than Q or Escape to
-begin a new game. On the start screen, press **O** to open the options panel
-instead.
+F12 also works at the start and Game Over screens, where it keeps the prompt 
+open. On the start screen, press **O** to open the options panel. 
+Press any other key except Q, Escape, F12, or O (on the start screen) to start 
+a new game.
 
 Programming Exercise
 --------------------
