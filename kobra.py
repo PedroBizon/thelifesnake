@@ -847,7 +847,7 @@ class Apple:
             x, y = position
             self.rect = pygame.Rect(x, y, GRID_SIZE, GRID_SIZE)
 
-    def update(self, elapsed_seconds=10):
+    def update(self, elapsed_seconds=10.0):
         """Count down the apple's remaining lifetime."""
         if self.rect is None:
             return False
