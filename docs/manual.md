@@ -7,7 +7,14 @@ Requirements
 ------------
 
 - Python 3
-- Pygame (https://www.pygame.org)
+- pygame-ce, the Pygame Community Edition (https://pyga.me)
+
+The Python packages the game depends on are recorded in
+[`requirements.txt`](../requirements.txt).
+
+pygame-ce replaces the original `pygame` package and cannot be installed
+alongside it. If `pygame` is already installed in your environment, run
+`python -m pip uninstall pygame` before installing the requirements.
 
 Setup and Running
 -----------------
@@ -21,7 +28,7 @@ On Linux/macOS:
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install pygame
+python -m pip install -r requirements.txt
 python kobra.py
 ```
 
@@ -30,7 +37,7 @@ On Windows (PowerShell):
 ```powershell
 python -m venv .venv
 .venv\\Scripts\\Activate.ps1
-python -m pip install pygame
+python -m pip install -r requirements.txt
 python kobra.py
 ```
 
@@ -45,24 +52,48 @@ Guide a snake through a rectangular arena, collecting apples that appear at
 random unoccupied grid positions within the arena. Each apple increases your
 score and makes the snake grow longer.
 
+A high score shows up in each session, so you can always try to improve at each play!
+The snake's current movement direction (`UP`, `DOWN`, `LEFT`, or `RIGHT`) is
+also displayed in the lower right corner and updates as you steer.
+
 But beware! The arena borders are electrified, and the snake is poisonous to
 itself. Hitting a wall or biting its own tail ends the game.
 
-The goal is simple: eat as many apples as you can.
+The goal is simple: eat as many apples as you can. When the game ends, the
+Game Over screen shows your final score.
+
+Before a game starts, press **O** on the start screen to open the options
+panel. Use **Up/Down** to select an option and **Left/Right** to change its
+value. The panel lets you adjust the snake's speed and the number of apples
+present at once. The defaults are a speed of 7 and one apple. Press **Enter**
+to start the game.
 
 Controls
 --------
 
+- **Arrow keys or WASD:** Steer the snake.
+- **P:** Pause or resume the game.
+- **R:** Restart the game.
 - **Arrow keys, WASD, or the numeric keypad:** Steer the snake. On the
   keypad, use 8 (up), 4 (left), 6 (right), and 2 or 5 (down).
 - **P:** Pause or resume the game. A `Paused` label appears over the arena
   until play resumes.
-- **F12:** Save a screenshot of the game as a PNG file in the current
-  directory.
+- **G:** Show or hide the background grid. It does nothing while the game is
+  paused, and the grid is shown again when a new game starts.
+- **F12:** Save a screenshot of the game as a PNG file in the `screenshots`
+  directory next to `kobra.py`, which is created if needed. During gameplay
+  or pause, a successful save shows `Screenshot saved` for about two seconds.
+  Pressing F12 again restarts the timer after a successful save. The message
+  disappears even while paused and is not included in screenshots.
+- **C:** Cycle the snake's color during play: green, yellow, blue, purple, then
+  back to green. The selected color is kept when you restart a game.
+- **P:** Pause or resume the game.
 - **Q or Escape:** Quit the game.
 
-F12 also works at the start and Game Over screens, where it keeps the
-prompt open. Press any other key except Q or Escape to start a new game.
+F12 also works at the start and Game Over screens, where it keeps the prompt 
+open. On the start screen, press **O** to open the options panel. 
+Press any other key except Q, Escape, F12, or O (on the start screen) to start 
+a new game.
 
 Programming Exercise
 --------------------
