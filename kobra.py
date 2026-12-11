@@ -107,11 +107,6 @@ pygame.display.set_caption(WINDOW_TITLE)
 game_on = True
 game_speed = GAME_SPEED
 apple_count = 1
-
-
-# Helper functions.
-# These functions draw reusable parts of the screen.
-def center_prompt(title, subtitle, show_options=False):
 show_grid = True
 games_played = 0  # Number of games finished since the program started.
 
@@ -136,7 +131,7 @@ def quit_game():
     sys.exit()
 
 
-def center_prompt(title, subtitle, hint=None):
+def center_prompt(title, subtitle, hint=None, show_options=True):
     """Display a prompt and wait for a key or quit event."""
     center_title = BIG_FONT.render(title, True, MESSAGE_COLOR)
     center_title_rect = center_title.get_rect(
@@ -695,6 +690,7 @@ class Snake:
         self.alive = True
         self.got_apple = False
         self.palette_index = 0
+        self.curr_apple_sound = -1
 
     def cycle_color(self):
         """Select the next palette, wrapping back to green."""
@@ -851,7 +847,7 @@ class Apple:
             x, y = position
             self.rect = pygame.Rect(x, y, GRID_SIZE, GRID_SIZE)
 
-    def update(self, elapsed_seconds):
+    def update(self, elapsed_seconds=10):
         """Count down the apple's remaining lifetime."""
         if self.rect is None:
             return False
@@ -921,8 +917,6 @@ apples = create_apples(snake, apple_count)
 apple = Apple(snake)
 high_score = 0
 coins = 0
-head_color = HEAD_COLOR
-tail_color = TAIL_COLOR
 pause_message = ""
 roulette_skins = []
 roulette_step = 0
@@ -1010,9 +1004,6 @@ while True:
         arena.fill(ARENA_COLOR)
         draw_grid()
         apple.draw()
-    # Advance the snake only during active play.
-    if game_on:
-        snake.update()
 
     arena.fill(ARENA_COLOR)
     if show_grid:
